@@ -44,6 +44,9 @@ public class Coach implements UserDetails {
     @Column
     private String organizationName;
 
+    @Column(name = "club_id")
+    private Long clubId;
+
     @org.hibernate.annotations.CreationTimestamp
     private java.time.LocalDateTime createdAt;
 

@@ -78,10 +78,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const navItems = [
     { name: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
-    { name: "Coaches", path: "/admin/coaches", icon: Users2 },
-    { name: "Players Overview", path: "/admin/players", icon: UserCheck },
-    { name: "Assessments Log", path: "/admin/assessments", icon: ClipboardList },
-    { name: "Platform Analytics", path: "/admin/analytics", icon: BarChart3 },
+    { name: "Clubs", path: "/admin/clubs", icon: Building2 },
     { name: "Content Management", path: "/admin/content", icon: FileText },
     { name: "Terms & Conditions", path: "/admin/terms", icon: Scale },
     { name: "Help & Information", path: "/admin/help", icon: HelpCircle },

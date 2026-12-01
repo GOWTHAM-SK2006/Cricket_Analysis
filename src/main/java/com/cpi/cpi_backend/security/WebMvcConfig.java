@@ -35,6 +35,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addViewController("/admin").setViewName("forward:/admin/dashboard.html");
         registry.addViewController("/admin/").setViewName("forward:/admin/dashboard.html");
         registry.addViewController("/admin/dashboard").setViewName("forward:/admin/dashboard.html");
+        registry.addViewController("/admin/clubs").setViewName("forward:/admin/clubs/index.html");
         registry.addViewController("/admin/terms").setViewName("forward:/admin/terms.html");
         registry.addViewController("/admin/content").setViewName("forward:/admin/content.html");
         registry.addViewController("/admin/settings").setViewName("forward:/admin/settings.html");
