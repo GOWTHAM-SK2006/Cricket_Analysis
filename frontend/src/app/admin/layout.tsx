@@ -115,21 +115,50 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.path;
+              const cleanPath = (pathname || "").replace(/\/+$/, "");
+              const isClubsItem = item.path === "/admin/clubs";
+              const isActive = isClubsItem ? cleanPath.startsWith("/admin/clubs") : cleanPath === item.path;
               return (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all group ${
-                    isActive
-                      ? "bg-gradient-to-r from-[#E5A93C] via-[#D4AF37] to-[#B8860B] text-[#090A0E] font-bold shadow-sm shadow-[#D4AF37]/20"
-                      : "text-[#9CA3AF] hover:text-white hover:bg-white/5"
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 transition-colors ${isActive ? "text-[#090A0E]" : "text-[#6B7280] group-hover:text-white"}`} />
-                  <span className="truncate">{item.name}</span>
-                  {isActive && <ChevronRight className="w-3.5 h-3.5 ml-auto opacity-80 shrink-0" />}
-                </Link>
+                <div key={item.path}>
+                  <Link
+                    href={item.path}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all group ${
+                      isActive
+                        ? "bg-gradient-to-r from-[#E5A93C] via-[#D4AF37] to-[#B8860B] text-[#090A0E] font-bold shadow-sm shadow-[#D4AF37]/20"
+                        : "text-[#9CA3AF] hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 transition-colors ${isActive ? "text-[#090A0E]" : "text-[#6B7280] group-hover:text-white"}`} />
+                    <span className="truncate">{item.name}</span>
+                    {isActive && <ChevronRight className="w-3.5 h-3.5 ml-auto opacity-80 shrink-0" />}
+                  </Link>
+
+                  {isClubsItem && (
+                    <div className="mt-1 ml-4 pl-3 border-l border-white/10 space-y-0.5">
+                      {[
+                        { label: "All Clubs", subPath: "/admin/clubs" },
+                        { label: "Applications", subPath: "/admin/clubs/applications" },
+                        { label: "Active Clubs", subPath: "/admin/clubs/active" },
+                      ].map((sub) => {
+                        const subActive = cleanPath === sub.subPath;
+                        return (
+                          <Link
+                            key={sub.subPath}
+                            href={sub.subPath}
+                            className={`flex items-center justify-between px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${
+                              subActive
+                                ? "text-[#D4AF37] bg-white/8 font-bold"
+                                : "text-[#9CA3AF] hover:text-white hover:bg-white/5"
+                            }`}
+                          >
+                            <span className="truncate">{sub.label}</span>
+                            {subActive && <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               );
             })}
 

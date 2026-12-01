@@ -503,10 +503,10 @@ export default function LoginPage() {
 
         <div className="text-center pt-2">
           <Link
-            href="/signup"
+            href="/become-a-partner"
             className="text-orange-600 hover:underline text-base font-black tracking-wide block py-2"
           >
-            CREATE NEW ACCOUNT
+            Become a CPI Partner
           </Link>
         </div>
       </div>

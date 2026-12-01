@@ -17,6 +17,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
         // Forward extensionless paths to their corresponding Next.js static exported HTML files
         registry.addViewController("/login").setViewName("forward:/login.html");
         registry.addViewController("/signup").setViewName("forward:/signup.html");
+        registry.addViewController("/become-a-partner").setViewName("forward:/become-a-partner/index.html");
         registry.addViewController("/dashboard").setViewName("forward:/dashboard.html");
         registry.addViewController("/terms").setViewName("forward:/terms.html");
         registry.addViewController("/profile").setViewName("forward:/profile.html");
@@ -36,6 +37,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addViewController("/admin/").setViewName("forward:/admin/dashboard.html");
         registry.addViewController("/admin/dashboard").setViewName("forward:/admin/dashboard.html");
         registry.addViewController("/admin/clubs").setViewName("forward:/admin/clubs/index.html");
+        registry.addViewController("/admin/clubs/applications").setViewName("forward:/admin/clubs/applications/index.html");
+        registry.addViewController("/admin/clubs/active").setViewName("forward:/admin/clubs/active/index.html");
         registry.addViewController("/admin/terms").setViewName("forward:/admin/terms.html");
         registry.addViewController("/admin/content").setViewName("forward:/admin/content.html");
         registry.addViewController("/admin/settings").setViewName("forward:/admin/settings.html");

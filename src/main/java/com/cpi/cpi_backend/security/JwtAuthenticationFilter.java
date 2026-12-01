@@ -65,7 +65,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         // Bypass JWT parsing for public endpoints completely
         if (requestURI.startsWith("/api/auth/") ||
+            requestURI.startsWith("/api/public/") ||
             requestURI.equals("/signup") || requestURI.equals("/login") ||
+            requestURI.equals("/become-a-partner") ||
             requestURI.startsWith("/_next/") || requestURI.startsWith("/static/") ||
             requestURI.equals("/favicon.ico") || requestURI.equals("/")) {
             filterChain.doFilter(request, response);
